@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Vardaria - Qualità dell'aria in Pianura Padana</title>
+ <meta name="theme-color" content="#014325">
+ 
+ <link rel="manifest" href="manifest.json">
+ <link rel="icon" type="image/png" href="icons/favicon.png">
+ <link rel="apple-touch-icon" type="image/png" href="icons/apple-touch-icon.png">
+ 
+ <link rel="stylesheet" href="style.css">
+ 
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+ 
+ <!-- SCHERMATA 1 -->
+ <div id="vista-lista">
+ <h1>Qualità dell'aria</h1>
+ <p class="sottotitolo">Monitora la salubrità dell'aria in Pianura Padana</p>
+ 
+ 
+ <div class="box-ricerca">
+  <i class="fa-solid fa-magnifying-glass icona-ricerca"></i>
+ <input type="text" id="barra-ricerca" placeholder="Cerca una città o una regione">
+ </div>
+ 
+ <div id="filtri-citta">
+  <button class="btn-filtro attivo" data-filtro="alfabetico">Alfabetico</button>
+  <button class="btn-filtro" data-filtro="regione">Per regione</button>
+  <button class="btn-filtro" data-filtro="preferite">Preferite</button>
+ </div>
+ 
+ <div id="lista-citta"></div>
+ </div>
+
+ <!-- SCHERMATA 2 -->
+ <div id="vista-dettaglio" class="nascosto">
+  
+  <div class="header-citta" id="header-citta">
+   <div class="banner-overlay"></div>
+  <div id="intestazione-citta">
+   <div class="info-city">
+   <button id="btn-indietro"><i class="fa-solid fa-arrow-left"></i></button>
+   <div class="info-sub">
+    <h2 id="titolo-citta">Venezia</h2>
+    <p class="date" id="data-giorno"></p>
+    </div>
+   </div>
+    <button id="btn-preferita"><i class="fa-regular fa-star"></i></button>
+    </div>
+    <div class="info-center">
+    <p class="number" id="numero-principale">--</p>
+    <p class="sottotitolo-numero" id="label-principale"></p>
+    <p class="specifico">Media 24h • peggiore tra i 4 inquinanti</p>
+    </div>
+    </div>
+  
+  <div class="container">
+ <div id="scelta-giorno">
+  <button id="btn-oggi" class="attivo">Oggi</button>
+  <button id="btn-domani">Domani</button>
+ </div>
+ 
+ <h3 id="titolo-aria">Com'è l'aria oggi?</h3>
+ <p class="sottotitolo-sezione">Medie giornaliere previste</p>
+ 
+ <div id="caricamento" class="nascosto">
+   <div class="spinner"></div>
+   <span>Caricamento dati</span>
+ </div>
+ <div id="risultato"></div>
+ 
+ <h3>Grafico degli inquinanti</h3>
+ <p class="sottotitolo-sezione">Andamento orario delle 24 ore</p>
+ 
+ <div id="scelta-inquinante">
+  <button class="btn-inq attivo" data-tipo="pm2_5">PM2.5</button>
+  <button class="btn-inq" data-tipo="pm10">PM10</button>
+  <button class="btn-inq" data-tipo="ozone">Ozono</button>
+  <button class="btn-inq" data-tipo="nitrogen_dioxide">NO₂</button>
+ </div>
+ 
+ <div id="grafico"></div>
+ <div id="asse-orari">
+  <span>00:00</span>
+  <span>06:00</span>
+  <span>12:00</span>
+  <span>18:00</span>
+  <span>23:00</span>
+ </div>
+ <div id="dettaglio-ora">Tocca una barra per vedere l'ora e il valore PM2.5</div>
+ 
+ <div id="legenda">
+  <div class="voce-legenda">
+   <span class="pallino buona"></span> Buona (&lt; 10)
+  </div>
+    <div class="voce-legenda">
+   <span class="pallino discreta"></span> Discreta (10 - 25)
+  </div>
+    <div class="voce-legenda">
+   <span class="pallino scarsa"></span> Scarsa (25 - 50)
+  </div>
+    <div class="voce-legenda">
+   <span class="pallino pessima"></span> Pessima (50+)
+  </div>
+ </div>
+ 
+ <div class="guida-inquinanti">
+  <h3>Guida inquinanti</h3>
+  <div class="voce-guida">
+   <p><strong>PM2.5</strong>: Polveri sottilissime (inferiori a 2,5 µm) che penetrano in profondità nei polmoni. Le più critiche in inverno in Pianura Padana.</p>
+  </div>
+  
+    <div class="voce-guida">
+   <p><strong>PM10</strong>: Polveri sottili legate a traffico, riscaldamento e cantieri; irritano le prime vie respiratorie.</p>
+  </div>
+  
+    <div class="voce-guida">
+   <p><strong>Ozono</strong>: Gas che si forma con il sole forte nelle ore calde estive; può affaticare il respiro durante lo sport.</p>
+  </div>
+  
+    <div class="voce-guida">
+   <p><strong>Biossido di azoto</strong>: Gas prodotto soprattutto dai motori diesel e dal traffico urbano, con picchi nelle ore di punta.</p>
+  </div>
+ </div>
+ 
+ <h3>Sport e allenamento</h3>
+ <p class="sottotitolo-sezione">L'ora migliore rimanente della giornata (fascia 06:00 - 22:00)</p>
+ <div id="box-sport" class="card-sport"></div>
+ 
+ </div>
+ </div>
+ 
+ 
+ 
+ 
+ <footer class="app-footer">
+ <p>
+  Dati sulla qualità dell'aria forniti da
+  <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+ </p>
+ <p class="footer-note">
+  Licenza
+  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> • Soglie indicative (rif. EAQI, µg/m³)</p>
+  <p class="footer-copyright">© 2026 Vardaria • v1.0.0</p>
+</footer>
+
+
+ 
+ <script src="script.js"></script>
+ 
+ 
+
+</body>
+
+</html>
