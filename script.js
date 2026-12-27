@@ -871,6 +871,27 @@ evento.target.classList.add("selezionata");
 });
 
 // =======================================
+// GESTIONE DARK MODE
+// =======================================
+const btnTema = document.getElementById("btn-tema");
+const temaSalvato = localStorage.getItem("tema");
+
+function applicaTema(isDark) {
+ document.body.classList.toggle("dark", isDark);
+ btnTema.innerHTML = isDark ? `<i class="fa-solid fa-sun"></i>` : `<i class="fa-solid fa-moon"></i>`;
+}
+
+applicaTema(temaSalvato === "dark");
+
+btnTema.addEventListener("click", function() {
+ const isDarkOra = !document.body.classList.contains("dark");
+ applicaTema(isDarkOra);
+ localStorage.setItem("tema", isDarkOra ? "dark" : "light");
+});
+
+
+
+// =======================================
 // 4. AVVIO INIZIALE DELL'APP
 // =======================================
  mostraListaCitta("");
