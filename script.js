@@ -2,107 +2,77 @@
 // 1. CONFIGURAZIONE E VARIABILI GLOBALI
 // =======================================
 const citta = {
- venezia: {
-  lat: 45.44,
-  lon: 12.32,
-  regione: "Veneto"
- },
+// Emilia-Romagna
+ bologna: { lat: 44.49, lon: 11.34, regione: "Emilia-Romagna" },
  
- milano: {
-  lat: 45.46,
-  lon: 9.19,
-  regione: "Lombardia"
- },
+ cesena: { lat: 44.14, lon: 12.24, regione: "Emilia-Romagna" },
  
- bologna: {
-  lat: 44.49,
-  lon: 11.34,
-  regione: "Emilia-Romagna"
- },
+ ferrara: { lat: 44.84, lon: 11.62, regione: "Emilia-Romagna" },
  
- torino: {
-  lat: 45.07,
-  lon: 7.68,
-  regione: "Piemonte"
- },
+ "forlì": { lat: 44.22, lon: 12.04, regione: "Emilia-Romagna" },
  
- verona: {
-  lat: 45.44,
-  lon: 10.99,
-  regione: "Veneto"
- },
+ modena: { lat: 44.65, lon: 10.92, regione: "Emilia-Romagna" },
  
- padova: {
-  lat: 45.41,
-  lon: 11.88,
-  regione: "Veneto"
- },
+ parma: { lat: 44.80, lon: 10.33, regione: "Emilia-Romagna" },
  
- brescia: {
-  lat: 45.54,
-  lon: 10.21,
-  regione: "Lombardia"
- },
+ piacenza: { lat: 45.05, lon: 9.69, regione: "Emilia-Romagna" },
  
- bergamo: {
-  lat: 45.69,
-  lon: 9.67,
-  regione: "Lombardia"
- },
+ ravenna: { lat: 44.42, lon: 12.20, regione: "Emilia-Romagna" },
  
- parma: {
-  lat: 44.80,
-  lon: 10.33,
-  regione: "Emilia-Romagna"
- },
+ "reggio emilia": { lat: 44.70, lon: 10.63, regione: "Emilia-Romagna" },
  
- modena: {
-  lat: 44.65,
-  lon: 10.92,
-  regione: "Emilia-Romagna"
- },
+ rimini: { lat: 44.06, lon: 12.57, regione: "Emilia-Romagna" },
  
- novara: {
- lat: 45.45,
- lon: 8.62,
- regione: "Piemonte"
-},
+ // Friuli-Venezia Giulia
+ pordenone: { lat: 45.96, lon: 12.66, regione: "Friuli-Venezia Giulia" },
+ udine: { lat: 46.07, lon: 13.24, regione: "Friuli-Venezia Giulia" },
 
-cremona: {
- lat: 45.13,
- lon: 10.02,
- regione: "Lombardia"
-},
-
-mantova: {
- lat: 45.16,
- lon: 10.79,
- regione: "Lombardia"
-},
-
-"reggio emilia": {
- lat: 44.70,
- lon: 10.63,
- regione: "Emilia-Romagna"
-},
-
-ferrara: {
- lat: 44.84,
- lon: 11.62,
- regione: "Emilia-Romagna"
-},
-
-vicenza: {
- lat: 45.55,
- lon: 11.55,
- regione: "Veneto"
-},
-
-treviso: {
- lat: 45.67,
- lon: 12.24,
- regione: "Veneto"
-}
+ // Lombardia
+ bergamo: { lat: 45.69, lon: 9.67, regione: "Lombardia" },
+ 
+ brescia: { lat: 45.54, lon: 10.21, regione: "Lombardia" },
+ 
+ como: { lat: 45.81, lon: 9.08, regione: "Lombardia" },
+ 
+ cremona: { lat: 45.13, lon: 10.02, regione: "Lombardia" },
+ 
+ lodi: { lat: 45.31, lon: 9.50, regione: "Lombardia" },
+ 
+ mantova: { lat: 45.16, lon: 10.79, regione: "Lombardia" },
+ 
+ milano: { lat: 45.46, lon: 9.19, regione: "Lombardia" },
+ 
+ monza: { lat: 45.58, lon: 9.27, regione: "Lombardia" },
+ 
+ pavia: { lat: 45.18, lon: 9.15, regione: "Lombardia" },
+ 
+ varese: { lat: 45.82, lon: 8.82, regione: "Lombardia" },
+ 
+ // Piemonte
+ alessandria: { lat: 44.91, lon: 8.62, regione: "Piemonte" },
+ 
+ asti: { lat: 44.90, lon: 8.21, regione: "Piemonte" },
+ 
+ cuneo: { lat: 44.39, lon: 7.55, regione: "Piemonte" },
+ 
+ novara: { lat: 45.45, lon: 8.62, regione: "Piemonte" },
+ 
+ torino: { lat: 45.07, lon: 7.68, regione: "Piemonte" },
+ 
+ vercelli: { lat: 45.33, lon: 8.42, regione: "Piemonte" },
+ 
+ // Veneto
+ padova: { lat: 45.41, lon: 11.88, regione: "Veneto" },
+ 
+ rovigo: { lat: 45.07, lon: 11.79, regione: "Veneto" },
+ 
+ treviso: { lat: 45.67, lon: 12.24, regione: "Veneto" },
+ 
+ venezia: { lat: 45.44, lon: 12.32, regione: "Veneto" },
+ 
+ verona: { lat: 45.44, lon: 10.99, regione: "Veneto" },
+ 
+ vicenza: { lat: 45.55, lon: 11.55, regione: "Veneto" }
 }
 
 
@@ -177,6 +147,7 @@ function mostraListaCitta(filtroTesto) {
  let htmlPreferite = "";
  let htmlAltre = "";
  let htmlTotale = "";
+ let contatore = 0;
  
  if (filtroAttivo === "regione") {
   // Ragruppiamo le città per regione in un oggetto temporaneo
@@ -199,6 +170,7 @@ function mostraListaCitta(filtroTesto) {
   for (let reg of regioniOrdinate) {
    htmlTotale += `<h4 class="titolo-regione">${reg}</h4>`;
    for (let chiave of gruppi[reg]) {
+	contatore++;
     let isPreferita = cittaPreferite.includes(chiave);
     let stellina = isPreferita ? `<span class="badge-preferita"><i class="fa-solid fa-star"></i></span>` : "";
     
@@ -226,6 +198,7 @@ function mostraListaCitta(filtroTesto) {
  }
  
  if (corrispondeRicerca) {
+   contatore++;
    let stellina = isPreferita ? `<span class="badge-preferita"><i class="fa-solid fa-star"></i></span>` : "";
    
    
@@ -263,6 +236,11 @@ htmlTotale = htmlPreferite + htmlAltre;
  }
  
  boxListaCitta.innerHTML = htmlTotale;
+ 
+ const boxContatore = document.getElementById("contatore-citta");
+ if (boxContatore) {
+	boxContatore.textContent = contatore === 1 ? "1 città" : `${contatore} città`;
+ }
 }
 
 async function caricaDati(lat, lon) {
@@ -874,14 +852,20 @@ evento.target.classList.add("selezionata");
 // GESTIONE DARK MODE
 // =======================================
 const btnTema = document.getElementById("btn-tema");
+const metaThemeColor = document.getElementById("meta-theme-color");
 const temaSalvato = localStorage.getItem("tema");
 
 function applicaTema(isDark) {
  document.body.classList.toggle("dark", isDark);
  btnTema.innerHTML = isDark ? `<i class="fa-solid fa-sun"></i>` : `<i class="fa-solid fa-moon"></i>`;
+ 
+ if (metaThemeColor) {
+	 metaThemeColor.setAttribute("content", isDark ? "#0f1115" : "#f8fafc");
+ }
 }
 
-applicaTema(temaSalvato === "dark");
+const preferisceDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+applicaTema(temaSalvato ? temaSalvato === "dark" : preferisceDark);
 
 btnTema.addEventListener("click", function() {
  const isDarkOra = !document.body.classList.contains("dark");
