@@ -28,9 +28,14 @@
   
   <div class="top-bar">
  <h1>Qualità dell'aria</h1>
+ <div class="azioni-header">
+ <button id="btn-condividi" aria-label="Condividi Vardaria" title="Condividi">
+ <i class="fa-solid fa-share-nodes"></i>
+ </button>
  <button id="btn-tema" aria-label="Cambia tema">
   <i class="fa-solid fa-moon"></i>
  </button>
+ </div>
  </div>
  
  <p class="sottotitolo">Monitora la salubrità dell'aria in Pianura Padana</p>
@@ -39,6 +44,9 @@
  <div class="box-ricerca">
   <i class="fa-solid fa-magnifying-glass icona-ricerca"></i>
  <input type="text" id="barra-ricerca" placeholder="Cerca una città o una regione">
+ <button id="btn-pulisci-ricerca" class="btn-pulisci nascosto" aria-label="Svuota ricerca">
+ <i class="fa-solid fa-xmark"></i>
+ </button>
  </div>
  
  <div id="filtri-citta">
@@ -161,15 +169,16 @@
  <p class="footer-note">
   Licenza
   <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> • Soglie indicative (rif. EAQI, µg/m³)</p>
-  <p class="footer-copyright">© 2026 Vardaria • v1.2.0</p>
+  <p class="footer-copyright">© 2026 Vardaria • v1.3.0</p>
 </footer>
 
 
  
+ 
+ <div id="toast-notifica" class="toast nascosto">Link copiato negli appunti!</div>
+ 
  <script src="script.js"></script>
  
- 
-
 </body>
 
 </html>

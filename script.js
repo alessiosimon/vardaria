@@ -109,6 +109,7 @@ let datiScaricati = null;
 // Riferimenti schermata lista
 let vistaLista = document.getElementById("vista-lista");
 let barraRicerca = document.getElementById("barra-ricerca");
+let btnPulisciRicerca = document.getElementById("btn-pulisci-ricerca");
 let boxListaCitta = document.getElementById("lista-citta");
 let boxFiltri = document.getElementById("filtri-citta");
 let filtroAttivo = "alfabetico";
@@ -727,7 +728,22 @@ consiglioGenerale = "Elevato carico respiratorio: rimanda l'attività intensa al
  // Filtro in tempo reale barra di ricerca
  barraRicerca.addEventListener("input", function() {
   mostraListaCitta(barraRicerca.value);
+  
+  if (btnPulisciRicerca)
+  
+  btnPulisciRicerca.classList.toggle("nascosto", barraRicerca.value.trim() === "");
  });
+ 
+ // Click sylla X per svuotare la ricerca
+ if (btnPulisciRicerca) {
+	btnPulisciRicerca.addEventListener("click", function() {
+		barraRicerca.value = "";
+		btnPulisciRicerca.classList.add("nascosto");
+		mostraListaCitta("");
+		// Riporta subito il cursore nella barra
+		barraRicerca.focus();
+	});
+ }
  
  // Click sui pulsanti di filtro
  boxFiltri.addEventListener("click", function(evento) {
@@ -874,6 +890,43 @@ btnTema.addEventListener("click", function() {
 });
 
 
+// =======================================
+// CONDIVISIONE PWA
+// =======================================
+const btnCondividi = document.getElementById("btn-condividi");
+
+if (btnCondividi) {
+	btnCondividi.addEventListener("click", async function() {
+		const datiCondivisione = {
+			title: "Vardaria - Qualità dell'aria",
+			text: "Hey, ti andrebbe di monitorare la qualità dell'aria in Pianura Padana assieme a me?",
+			url: window.location.origin + window.location.pathname
+		};
+		
+		const urlValido = window.location.protocol === "https:";
+		
+		if (navigator.share && urlValido) {
+			try {
+				await navigator.share(datiCondivisione);
+			} catch (errore) {
+				// L'utente ha semplicemente chiuso il menu di condivisione
+			}
+		} else if (navigator.clipboard) {
+			await navigator.clipboard.writeText(`${datiCondivisione.text} ${datiCondivisione.url}`);
+			
+			const iconaOriginale = btnCondividi.innerHTML;
+			btnCondividi.innerHTML = `<i class="fa-solid fa-check"></i>`;
+			const toast = document.getElementById("toast-notifica");
+			if (toast) toast.classList.remove("nascosto");
+			
+			setTimeout(() => {
+				btnCondividi.innerHTML = iconaOriginale;
+				if (toast) toast.classList.add("nascosto");
+			}, 2000);
+			
+		}
+		});
+	}
 
 // =======================================
 // 4. AVVIO INIZIALE DELL'APP
