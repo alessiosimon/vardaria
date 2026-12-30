@@ -431,6 +431,7 @@ function mostraDettagli(deveAnimare = true) {
  ];
  
  let livelloPeggiore = 0;
+ let rapportoPeggiore = 0;
  let inquinanteResponsabile = medieInquinanti[0];
  
  for (let item of medieInquinanti) {
@@ -439,8 +440,12 @@ function mostraDettagli(deveAnimare = true) {
   else if (item.media >= item.soglie[1]) liv = 2;
   else if (item.media >= item.soglie[0]) liv = 1;
   
-  if (liv > livelloPeggiore) {
+  // Calcola quanto è "alto" rispetto alla propria soglia Pessima
+  let rapporto = item.media / item.soglie[2];
+  
+  if (liv > livelloPeggiore || (liv === livelloPeggiore && rapporto > rapportoPeggiore)) {
    livelloPeggiore = liv;
+   rapportoPeggiore = rapporto;
    inquinanteResponsabile = item;
   }
  }
