@@ -426,6 +426,10 @@ h3 {
 	transition: color 0.15s ease, transform 0.15s ease;
 }
 
+.btn-pulisci.nascosto {
+	display: none;
+}
+
 .btn-pulisci:hover {
 	color: var(--testo-principale);
 }
